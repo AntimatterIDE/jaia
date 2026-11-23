@@ -100,6 +100,8 @@ export function JournalEditor({ post }: { post?: JournalPost }) {
   const [notes, setNotes] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [generateError, setGenerateError] = useState<string | null>(null);
+  const [generateNotice, setGenerateNotice] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const [generating, startGenerate] = useTransition();
 
@@ -211,12 +213,12 @@ export function JournalEditor({ post }: { post?: JournalPost }) {
           type="button"
           disabled={generating}
           onClick={() => {
-            setError(null);
-            setNotice(null);
+            setGenerateError(null);
+            setGenerateNotice(null);
             startGenerate(async () => {
               const result = await generateJournalDraft({ mode, source, notes });
               if (!result.ok) {
-                setError(result.error);
+                setGenerateError(result.error);
                 return;
               }
               const draft = result.draft;
@@ -238,14 +240,22 @@ export function JournalEditor({ post }: { post?: JournalPost }) {
                   quote: section.quote,
                 })),
               }));
-              setNotice("Draft is in the form below. Edit it, then save.");
+              setGenerateNotice("Draft is in the form below. Edit it, then save.");
             });
           }}
           className="bg-brand-ink mt-4 inline-flex h-11 items-center rounded-full px-5 text-sm font-semibold text-white disabled:opacity-70"
         >
           {generating ? <Loader2 className="mr-2 size-4 animate-spin" /> : null}
-          Write the entry
+          {generating ? "Writing…" : "Write the entry"}
         </button>
+        {generateError ? (
+          <p role="alert" className="text-destructive mt-3 text-sm font-medium">
+            {generateError}
+          </p>
+        ) : null}
+        {generateNotice ? (
+          <p className="text-brand-action mt-3 text-sm font-medium">{generateNotice}</p>
+        ) : null}
       </section>
 
       <section className="border-brand-mist flex flex-col gap-4 rounded-3xl border bg-white p-5 sm:p-6">

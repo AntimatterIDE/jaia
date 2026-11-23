@@ -123,7 +123,7 @@ export type JournalPostInput = z.infer<typeof journalPostInputSchema>;
 
 export const journalGenerateSchema = z.object({
   mode: z.enum(["topic", "article"]),
-  source: z.string().trim().min(8).max(12000),
+  source: z.string().trim().min(2).max(12000),
   notes: z.string().trim().max(1500),
 });
 

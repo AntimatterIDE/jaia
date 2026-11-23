@@ -36,7 +36,7 @@ const draftSchema = z.object({
         title: z.string(),
         minutes: z.number().int().min(1).max(4),
         paragraphs: z.array(z.string()).min(1).max(4),
-        quote: z.string().optional(),
+        quote: z.string(),
       }),
     )
     .min(3)
@@ -85,7 +85,7 @@ export async function generateJournalDraft(input: {
   if (!parsed.success) {
     return {
       ok: false,
-      error: "Add a topic or paste the article you want this entry to grow from.",
+      error: "Add a topic, or paste the article you want this entry to grow from.",
     };
   }
   if (!isOpenAIConfigured()) {
@@ -119,8 +119,10 @@ export async function generateJournalDraft(input: {
         "An original JAIA Health journal entry for independent practices.",
       system: await journalSystemPrompt(),
       prompt,
-      temperature: 0.7,
-      maxOutputTokens: 4000,
+      maxOutputTokens: 8000,
+      providerOptions: {
+        openai: { reasoningEffort: "low" },
+      },
     });
 
     const draft = result.object;
@@ -163,14 +165,17 @@ export async function generateJournalDraft(input: {
       },
     };
   } catch (error) {
-    console.error(
-      "journal draft failed",
-      error instanceof Error ? error.message : "unknown",
-    );
+    const detail = error instanceof Error ? error.message : "";
+    console.error("journal draft failed", detail || "unknown");
+    const safe =
+      detail &&
+      detail.length < 180 &&
+      !/sk-|eyJ|bearer|api[_-]?key/i.test(detail)
+        ? ` ${detail}`
+        : "";
     return {
       ok: false,
-      error:
-        "The draft could not be written. Check OPENAI_API_KEY and OPENAI_MODEL, then try again.",
+      error: `The draft could not be written. Check OPENAI_API_KEY and OPENAI_MODEL, then try again.${safe}`,
     };
   }
 }
@@ -190,7 +195,15 @@ export async function saveJournalPost(
   }
 
   const value = parsed.data;
-  const supabase = createServiceClient();
+  let supabase;
+  try {
+    supabase = createServiceClient();
+  } catch {
+    return {
+      ok: false,
+      error: "Add SUPABASE_SERVICE_ROLE_KEY before saving an entry.",
+    };
+  }
   const { data: clash, error: clashError } = await supabase
     .from("journal_posts")
     .select("id")

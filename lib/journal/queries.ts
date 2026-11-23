@@ -88,7 +88,15 @@ export async function listJournalPostsAdmin(): Promise<{
   posts: JournalPost[];
   error: string | null;
 }> {
-  const supabase = createServiceClient();
+  let supabase;
+  try {
+    supabase = createServiceClient();
+  } catch {
+    return {
+      posts: [],
+      error: "Add SUPABASE_SERVICE_ROLE_KEY before journal entries can be loaded.",
+    };
+  }
   const { data, error } = await supabase
     .from("journal_posts")
     .select("*")
