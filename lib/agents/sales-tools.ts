@@ -45,7 +45,7 @@ export const salesTools = {
         ),
     }),
     execute: async ({ query }) => ({
-      passages: searchSalesKnowledge(query),
+      passages: await searchSalesKnowledge(query),
     }),
     outputSchema: z.object({
       passages: z.array(

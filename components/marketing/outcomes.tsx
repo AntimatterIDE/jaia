@@ -1,6 +1,7 @@
 "use client";
 
 import { Features11 } from "@/components/blocks/features-11";
+import { useSiteCopy } from "@/components/marketing/site-copy-provider";
 import { outcomes } from "@/content/site";
 import { getService, serviceUrl } from "@/content/services";
 
@@ -12,6 +13,7 @@ interface OutcomesProps {
 }
 
 export function Outcomes({ id = "outcomes-heading", slug, secondary = false }: OutcomesProps = {}) {
+  const copy = useSiteCopy();
   if (slug) {
     const service = getService(slug);
     if (!service) return null;
@@ -39,14 +41,15 @@ export function Outcomes({ id = "outcomes-heading", slug, secondary = false }: O
   return (
     <Features11
       id={id}
-      heading={outcomes.heading}
-      body={outcomes.eyebrow}
-      items={outcomes.items.map((item) => {
+      heading={copy.outcomes.heading}
+      body={copy.outcomes.eyebrow}
+      items={outcomes.items.map((item, index) => {
         const first = item.slugs[0];
+        const edited = copy.outcomes.items[index];
         return {
           icon: item.icon,
-          title: item.title,
-          description: item.body,
+          title: edited?.title ?? item.title,
+          description: edited?.body ?? item.body,
           href: first ? serviceUrl(first) : undefined,
           linkLabel: first ? "See the capability" : undefined,
         };

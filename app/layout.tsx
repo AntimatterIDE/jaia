@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { SiteHeader } from "@/components/marketing/site-header";
-import { SiteFooter } from "@/components/marketing/site-footer";
-import { ScrollToTop } from "@/components/marketing/scroll-to-top";
-import { SmoothScroll } from "@/components/marketing/smooth-scroll";
-import { SalesAgent } from "@/components/marketing/sales-agent";
+import { SiteChrome } from "@/components/marketing/site-chrome";
+import { SiteCopyProvider } from "@/components/marketing/site-copy-provider";
 import { siteConfig } from "@/content/site";
+import { getSiteCopy } from "@/lib/site-copy";
 import "./globals.css";
 
 const shareImage = {
@@ -90,7 +88,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const copy = await getSiteCopy();
+
   return (
     <html
       lang="en"
@@ -98,17 +98,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${montserrat.variable} ${lato.variable} ${notoSerif.variable} h-full`}
     >
       <body className="bg-canvas text-foreground flex min-h-full flex-col">
-        <a href="#main-content" className="skip-link">
-          Skip to main content
-        </a>
-        <SiteHeader />
-        <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
-          {children}
-        </main>
-        <SiteFooter />
-        <SmoothScroll />
-        <ScrollToTop />
-        <SalesAgent />
+        <SiteCopyProvider value={copy}>
+          <SiteChrome>{children}</SiteChrome>
+        </SiteCopyProvider>
       </body>
     </html>
   );

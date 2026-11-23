@@ -1,7 +1,8 @@
 "use client";
 
 import { Hero24 } from "@/components/react-bits/hero-24";
-import { aboutPage, primaryCta } from "@/content/site";
+import { useSiteCopy } from "@/components/marketing/site-copy-provider";
+import { primaryCta } from "@/content/site";
 import { timelineSection } from "@/content/timeline";
 
 /**
@@ -9,12 +10,13 @@ import { timelineSection } from "@/content/timeline";
  * No photography or video.
  */
 export function AboutHero() {
+  const copy = useSiteCopy();
   return (
     <Hero24
-      eyebrow={aboutPage.eyebrow}
-      heading={aboutPage.heading}
+      eyebrow={copy.aboutPage.eyebrow}
+      heading={copy.aboutPage.heading}
       headingId="about-heading"
-      body={aboutPage.heroBody}
+      body={copy.aboutPage.heroBody}
       primaryCta={primaryCta}
       secondaryCta={{
         label: timelineSection.eyebrow,

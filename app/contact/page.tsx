@@ -5,7 +5,7 @@ import { Hero1 } from "@/components/blocks/hero-1";
 import AnimatedContent from "@/components/AnimatedContent";
 import { ContactForm } from "@/components/marketing/contact-form";
 import { services } from "@/content/services";
-import { contactPage } from "@/content/site";
+import { getSiteCopy } from "@/lib/site-copy";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -17,6 +17,8 @@ export const metadata: Metadata = {
 export default async function ContactPage({
   searchParams,
 }: PageProps<"/contact">) {
+  const copy = await getSiteCopy();
+  const contactPage = copy.contactPage;
   const { service } = await searchParams;
   const requested = typeof service === "string" ? service : undefined;
   const initialService = services.some((item) => item.slug === requested)

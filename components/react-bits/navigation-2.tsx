@@ -11,7 +11,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Building2, ChevronDown, Handshake, Mail, Menu, X, type LucideIcon } from "lucide-react";
+import { BookOpen, Building2, ChevronDown, Handshake, Mail, Menu, X, type LucideIcon } from "lucide-react";
 
 import { HomeLink } from "@/components/marketing/home-link";
 import { pauseLenis, resumeLenis } from "@/components/marketing/smooth-scroll";
@@ -40,6 +40,12 @@ const companyItems: MenuEntry[] = [
     title: "About",
     description: "Built from inside independent practice",
     href: "/about",
+  },
+  {
+    icon: BookOpen,
+    title: "Journal",
+    description: "Notes from JAIA for independent practices",
+    href: "/journal",
   },
 ];
 

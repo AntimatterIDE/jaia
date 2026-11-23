@@ -41,7 +41,7 @@ export async function POST(req: Request) {
 
   const result = streamText({
     model: getSalesLanguageModel(),
-    system: getSalesAgentInstructions(),
+    system: await getSalesAgentInstructions(),
     messages: await convertToModelMessages(messages, { tools: salesTools }),
     tools: salesTools,
     stopWhen: stepCountIs(6),

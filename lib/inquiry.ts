@@ -14,11 +14,13 @@ export interface InquiryInput {
   message: string;
   /** Honeypot — must stay empty; bots that fill it are silently dropped */
   company?: string;
+  source?: "contact" | "chat";
 }
 
 export type InquiryResult =
   | { ok: true }
   | { ok: false; reason: "not_configured" }
+  | { ok: false; reason: "unavailable" }
   | { ok: false; reason: "invalid"; fieldErrors: Record<string, string> };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

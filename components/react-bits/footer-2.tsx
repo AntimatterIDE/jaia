@@ -49,6 +49,7 @@ const icons = { linkedin: LinkedinIcon, instagram: InstagramIcon } as const;
 const companyLinks = [
   { href: "/partners", label: "Case studies & partners" },
   { href: "/about", label: "About" },
+  { href: "/journal", label: "Journal" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy Policy" },
   { href: "/terms", label: "Terms" },

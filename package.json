@@ -10,11 +10,14 @@
     "qa": "node scripts/qa.mjs"
   },
   "dependencies": {
+    "@ai-sdk/openai": "^3.0.145",
     "@ai-sdk/react": "^3.0.283",
     "@gsap/react": "^2.1.2",
     "@openrouter/ai-sdk-provider": "^2.10.0",
     "@paper-design/shaders-react": "^0.0.80",
     "@radix-ui/react-use-controllable-state": "^1.2.6",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
     "ai": "^6.0.280",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

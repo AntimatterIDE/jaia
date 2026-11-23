@@ -1,23 +1,20 @@
 "use server";
 
 /**
- * Typed boundary for the contact inquiry form.
- *
- * HANDOFF: the delivery backend is intentionally not connected in this pass.
- * Wire Resend (or the chosen ESP) plus persistence here — validate with
- * `validateInquiry`, then send/store. The UI never fakes success: while this
- * returns `not_configured`, the form tells the user the message was not sent.
+ * Stores a business inquiry in Supabase. The form stays honest when the
+ * database is not configured or the write fails.
  */
+import { insertLead } from "@/lib/leads";
 import {
   validateInquiry,
   type InquiryInput,
   type InquiryResult,
 } from "@/lib/inquiry";
+import { isSupabaseConfigured } from "@/lib/supabase/env";
 
 export async function submitInquiry(
   input: InquiryInput,
 ): Promise<InquiryResult> {
-  // Honeypot filled — drop silently without delivering anything.
   if (input.company) return { ok: true };
 
   const fieldErrors = validateInquiry(input);
@@ -25,6 +22,12 @@ export async function submitInquiry(
     return { ok: false, reason: "invalid", fieldErrors };
   }
 
-  // Not connected yet — the UI reports this honestly instead of faking success.
-  return { ok: false, reason: "not_configured" };
+  if (!isSupabaseConfigured()) {
+    return { ok: false, reason: "not_configured" };
+  }
+
+  const source = input.source === "chat" ? "chat" : "contact";
+  const result = await insertLead(input, source);
+  if (!result.ok) return { ok: false, reason: "unavailable" };
+  return { ok: true };
 }

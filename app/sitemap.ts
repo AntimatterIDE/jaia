@@ -2,8 +2,11 @@ import type { MetadataRoute } from "next";
 import { publishedCaseStudies, caseStudyUrl } from "@/content/case-studies";
 import { services, serviceUrl } from "@/content/services";
 import { siteConfig } from "@/content/site";
+import { getPublishedJournalPosts } from "@/lib/journal/queries";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getPublishedJournalPosts();
+
   return [
     {
       url: siteConfig.url,
@@ -25,6 +28,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    {
+      url: `${siteConfig.url}/journal`,
+      changeFrequency: "weekly",
+      priority: 0.6,
+    },
+    ...posts.map((post) => ({
+      url: `${siteConfig.url}/journal/${post.slug}`,
+      lastModified: post.updatedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
     {
       url: `${siteConfig.url}/privacy`,
       changeFrequency: "yearly",

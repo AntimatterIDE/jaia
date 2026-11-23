@@ -11,7 +11,8 @@ import { motion } from "motion/react";
 import type { LucideIcon } from "lucide-react";
 
 import { CtaButton, CtaLink } from "@/components/marketing/cta";
-import { hero, primaryCta, servicesIntro } from "@/content/site";
+import { useSiteCopy } from "@/components/marketing/site-copy-provider";
+import { hero, primaryCta } from "@/content/site";
 import { services, serviceUrl } from "@/content/services";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -53,13 +54,16 @@ const homeItems: FeatureItem[] = services.map((service) => ({
 
 export function Features5({
   id = "capabilities-heading",
-  heading = servicesIntro.heading,
-  body = servicesIntro.body,
+  heading,
+  body,
   primary = primaryCta,
   secondary = hero.secondaryCta,
   showCtas = true,
   items = homeItems,
 }: Features5Props = {}) {
+  const copy = useSiteCopy();
+  const resolvedHeading = heading ?? copy.servicesIntro.heading;
+  const resolvedBody = body ?? copy.servicesIntro.body;
   return (
     <section aria-labelledby={id} className="section-flow relative overflow-hidden px-5 py-16 sm:px-8 sm:py-24">
       <div
@@ -85,9 +89,9 @@ export function Features5({
             viewport={{ once: true }}
             className="font-display text-brand-ink text-3xl font-semibold tracking-tight sm:text-5xl"
           >
-            {heading}
+            {resolvedHeading}
           </motion.h2>
-          {body ? (
+          {resolvedBody ? (
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -95,7 +99,7 @@ export function Features5({
               transition={{ duration: 0.5, delay: 0.08, ease }}
               className="text-brand-slate mt-5 text-lg"
             >
-              {body}
+              {resolvedBody}
             </motion.p>
           ) : null}
           {showCtas && (primary || secondary) ? (

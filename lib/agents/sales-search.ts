@@ -1,7 +1,7 @@
 import { caseStudies, caseStudyUrl } from "@/content/case-studies";
 import { services, serviceUrl } from "@/content/services";
-import { faq } from "@/content/site";
-import { testimonials } from "@/content/testimonials";
+import { getSiteCopy } from "@/lib/site-copy";
+import type { SiteCopy } from "@/lib/site-copy-schema";
 
 export type KnowledgePassage = {
   title: string;
@@ -100,43 +100,45 @@ function indexPassages(): KnowledgePassage[] {
     });
   }
 
-  for (const item of faq.items) {
-    passages.push({
+  return passages;
+}
+
+function copyPassages(copy: SiteCopy): KnowledgePassage[] {
+  return [
+    ...copy.faq.items.map((item) => ({
       title: item.question,
       href: "/#faq",
       body: item.answer,
-    });
-  }
-
-  passages.push({
-    title: "Client testimonials",
-    href: "/#social-proof-heading",
-    body: [
-      "What practices, clients, and billing partners say about working with JAIA. Quote verbatim with attribution only.",
-      ...testimonials.map(
-        (item) =>
-          `“${item.quote}” — ${item.name}, ${item.title}, ${item.organization}`,
-      ),
-    ].join("\n"),
-  });
-
-  return passages;
+    })),
+    {
+      title: "Client testimonials",
+      href: "/#social-proof-heading",
+      body: [
+        "What practices, clients, and billing partners say about working with JAIA. Quote verbatim with attribution only.",
+        ...copy.testimonials.map(
+          (item) =>
+            `“${item.quote}” — ${item.name}, ${item.title}, ${item.organization}`,
+        ),
+      ].join("\n"),
+    },
+  ];
 }
 
 const PASSAGES = indexPassages();
 
-export function searchSalesKnowledge(
+export async function searchSalesKnowledge(
   query: string,
   limit = 4,
-): KnowledgePassage[] {
+): Promise<KnowledgePassage[]> {
+  const passages = [...PASSAGES, ...copyPassages(await getSiteCopy())];
   const queryTokens = tokens(query);
   if (queryTokens.length === 0) {
-    return PASSAGES.filter((passage) =>
-      passage.href.startsWith("/services/"),
-    ).slice(0, limit);
+    return passages
+      .filter((passage) => passage.href.startsWith("/services/"))
+      .slice(0, limit);
   }
 
-  return PASSAGES.map((passage) => ({
+  return passages.map((passage) => ({
     passage,
     rank: score(
       `${passage.title}\n${passage.body}\n${passage.href}`,

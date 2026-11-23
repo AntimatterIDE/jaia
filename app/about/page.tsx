@@ -3,13 +3,16 @@ import { AboutHero } from "@/components/marketing/about-hero";
 import { CompanyTimeline } from "@/components/marketing/company-timeline";
 import { FinalCta } from "@/components/marketing/final-cta";
 import { PartnershipFeatures } from "@/components/marketing/partnership-features";
-import { aboutPage } from "@/content/site";
+import { getSiteCopy } from "@/lib/site-copy";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: aboutPage.intro,
-  alternates: { canonical: "/about" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const copy = await getSiteCopy();
+  return {
+    title: "About",
+    description: copy.aboutPage.intro,
+    alternates: { canonical: "/about" },
+  };
+}
 
 /**
  * Reserved for approved team records. No client-approved team data has been

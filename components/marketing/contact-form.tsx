@@ -54,9 +54,9 @@ export function ContactForm({ initialService }: { initialService?: string }) {
     company: "",
   });
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "unavailable">(
-    "idle",
-  );
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "unavailable" | "failed" | "sent"
+  >("idle");
   const summaryRef = useRef<HTMLDivElement>(null);
 
   const set = (name: FieldName, value: string) => {
@@ -76,16 +76,36 @@ export function ContactForm({ initialService }: { initialService?: string }) {
     setStatus("submitting");
     const result = await submitInquiry(values);
     if (!result.ok) {
-      // Backend not connected (or rejected) — say so plainly, keep the draft.
-      setStatus("unavailable");
+      if (result.reason === "invalid") {
+        setErrors(result.fieldErrors as FieldErrors);
+        setStatus("idle");
+        requestAnimationFrame(() => summaryRef.current?.focus());
+        return;
+      }
+      setStatus(result.reason === "not_configured" ? "unavailable" : "failed");
       return;
     }
-    setStatus("idle");
+    setStatus("sent");
   }
 
   const errorEntries = Object.entries(errors).filter(([, message]) =>
     Boolean(message),
   );
+
+  if (status === "sent") {
+    return (
+      <div
+        role="status"
+        className="border-brand-sky bg-brand-sky-soft text-brand-ink rounded-xl border p-5"
+      >
+        <p className="font-display text-lg font-semibold">Inquiry received.</p>
+        <p className="mt-2 text-sm leading-relaxed">
+          Thank you. The JAIA team has your note and will follow up at the
+          email you provided.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <form
@@ -330,6 +350,15 @@ export function ContactForm({ initialService }: { initialService?: string }) {
             to JAIA&rsquo;s inbox, so your message could not be sent from here.
             Please try again later — nothing you entered has been stored or
             shared.
+          </p>
+        ) : status === "failed" ? (
+          <p
+            id="form-status"
+            role="alert"
+            className="border-brand-sky bg-brand-sky-soft text-brand-ink rounded-xl border p-4 text-sm leading-relaxed"
+          >
+            We could not store that inquiry just now. Please try again in a
+            moment. Nothing was saved.
           </p>
         ) : (
           <span id="form-status" className="sr-only" />

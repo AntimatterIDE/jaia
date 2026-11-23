@@ -78,7 +78,7 @@ export function SalesInquiryForm({
       return;
     }
     setStatus("submitting");
-    const result = await submitInquiry(values);
+    const result = await submitInquiry({ ...values, source: "chat" });
     if (!result.ok && result.reason === "invalid") {
       setErrors(result.fieldErrors as FieldErrors);
       setStatus("idle");

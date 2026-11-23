@@ -1,6 +1,7 @@
 "use client";
 
 import { Cta1 } from "@/components/blocks/cta-1";
+import { useSiteCopy } from "@/components/marketing/site-copy-provider";
 import { finalCta as defaultFinalCta } from "@/content/site";
 
 interface FinalCtaProps {
@@ -11,10 +12,18 @@ interface FinalCtaProps {
 }
 
 export function FinalCta({
-  heading = defaultFinalCta.heading,
-  body = defaultFinalCta.body,
+  heading,
+  body,
   ctaLabel = defaultFinalCta.cta.label,
   ctaHref = defaultFinalCta.cta.href,
 }: FinalCtaProps = {}) {
-  return <Cta1 heading={heading} body={body} ctaLabel={ctaLabel} ctaHref={ctaHref} />;
+  const copy = useSiteCopy();
+  return (
+    <Cta1
+      heading={heading ?? copy.finalCta.heading}
+      body={body ?? copy.finalCta.body}
+      ctaLabel={ctaLabel}
+      ctaHref={ctaHref}
+    />
+  );
 }

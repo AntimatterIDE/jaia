@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 
 import { Bento4 } from "@/components/blocks/bento-4";
 import { HowItWorks5 } from "@/components/blocks/how-it-works-5";
+import { useSiteCopy } from "@/components/marketing/site-copy-provider";
 import { approach, approachStepsWithBodies, primaryCta } from "@/content/site";
 import { getService } from "@/content/services";
 
@@ -14,10 +15,16 @@ interface ApproachProps {
 }
 
 export function Approach({ id = "approach-heading", slug }: ApproachProps = {}) {
+  const copy = useSiteCopy();
   if (slug) {
     const service = getService(slug);
     if (!service) return null;
-    const steps = approachStepsWithBodies(service.page.approachBodies);
+    const steps = approachStepsWithBodies(service.page.approachBodies).map(
+      (step, index) => ({
+        ...step,
+        title: copy.approach.steps[index]?.title ?? step.title,
+      }),
+    );
     return (
       <HowItWorks5
         id={id}
@@ -38,9 +45,12 @@ export function Approach({ id = "approach-heading", slug }: ApproachProps = {}) 
       <div className="mx-auto w-full max-w-[1400px]">
         <Bento4
           headingId={id}
-          title={approach.heading}
-          body={approach.eyebrow}
-          steps={approach.steps.map((step) => ({ title: step.title, body: step.body }))}
+          title={copy.approach.heading}
+          body={copy.approach.eyebrow}
+          steps={approach.steps.map((step, index) => ({
+            title: copy.approach.steps[index]?.title ?? step.title,
+            body: copy.approach.steps[index]?.body ?? step.body,
+          }))}
         />
         <motion.div
           initial={{ opacity: 0, y: 12 }}

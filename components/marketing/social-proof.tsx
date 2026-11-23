@@ -5,10 +5,10 @@ import { motion, useReducedMotion, type Variants } from "motion/react";
 
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { CtaLink } from "@/components/marketing/cta";
+import { useSiteCopy } from "@/components/marketing/site-copy-provider";
 import {
   TESTIMONIALS_ARE_PLACEHOLDER,
   socialProof,
-  testimonials,
   type Testimonial,
 } from "@/content/testimonials";
 import { cn } from "@/lib/utils";
@@ -25,8 +25,6 @@ import { cn } from "@/lib/utils";
  */
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-
-const columns = [testimonials.slice(0, 3), testimonials.slice(3, 6)];
 
 function TestimonialCard({
   testimonial,
@@ -90,6 +88,12 @@ function TestimonialCard({
 
 export function SocialProof() {
   const prefersReducedMotion = useReducedMotion();
+  const copy = useSiteCopy();
+  const midpoint = Math.ceil(copy.testimonials.length / 2);
+  const columns = [
+    copy.testimonials.slice(0, midpoint),
+    copy.testimonials.slice(midpoint),
+  ];
 
   const rail: Variants = prefersReducedMotion
     ? { hidden: { opacity: 1 }, visible: { opacity: 1 } }
@@ -135,9 +139,9 @@ export function SocialProof() {
         >
           <SectionHeading
             id="social-proof-heading"
-            eyebrow={socialProof.eyebrow}
-            title={socialProof.heading}
-            body={socialProof.body}
+            eyebrow={copy.socialProof.eyebrow}
+            title={copy.socialProof.heading}
+            body={copy.socialProof.body}
           />
 
           {TESTIMONIALS_ARE_PLACEHOLDER ? (
