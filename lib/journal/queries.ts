@@ -107,11 +107,14 @@ export async function listJournalPostsAdmin(): Promise<{
       error.code === "42P01" ||
       error.code === "PGRST205" ||
       /does not exist|schema cache/i.test(error.message);
+    const denied = error.code === "42501" || /permission denied/i.test(error.message);
     return {
       posts: [],
       error: missing
         ? "The journal table is missing. Run supabase/schema.sql in the Supabase SQL editor."
-        : "Journal entries could not be loaded.",
+        : denied
+          ? "The database refused to load entries. Grant service_role access to journal_posts in the Supabase SQL editor."
+          : "Journal entries could not be loaded.",
     };
   }
   return {

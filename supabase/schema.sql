@@ -101,3 +101,9 @@ create policy "public read site copy"
 
 grant select on public.journal_posts to anon, authenticated;
 grant select on public.site_copy to anon, authenticated;
+
+-- The Data API does not grant new tables to service_role. The admin writes
+-- with that role, and it bypasses row level security.
+grant select, insert, update, delete on public.leads to service_role;
+grant select, insert, update, delete on public.journal_posts to service_role;
+grant select, insert, update, delete on public.site_copy to service_role;

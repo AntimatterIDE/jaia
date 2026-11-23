@@ -65,6 +65,17 @@ function clean(value: string, max: number) {
   return value.replace(/\s+/g, " ").trim().slice(0, max);
 }
 
+function saveFailure(error: { code?: string; message?: string } | null) {
+  const message = error?.message ?? "";
+  if (error?.code === "42501" || /permission denied/i.test(message)) {
+    return "The database refused the save. In the Supabase SQL editor, grant service_role select, insert, update, and delete on journal_posts, leads, and site_copy.";
+  }
+  if (/invalid api key|jwt/i.test(message)) {
+    return "SUPABASE_SERVICE_ROLE_KEY was rejected. Paste the service_role secret from Supabase, then redeploy.";
+  }
+  return "The entry could not be saved.";
+}
+
 function refreshJournal(slug: string, previousSlug?: string) {
   updateTag("journal");
   revalidatePath("/journal");
@@ -211,8 +222,8 @@ export async function saveJournalPost(
     .maybeSingle();
 
   if (clashError) {
-    console.error("journal slug check failed", clashError.code);
-    return { ok: false, error: "The entry could not be saved." };
+    console.error("journal slug check failed", clashError.code, clashError.message);
+    return { ok: false, error: saveFailure(clashError) };
   }
   if (clash && clash.id !== value.id) {
     return { ok: false, error: "That web address is already used by another entry." };
@@ -256,8 +267,8 @@ export async function saveJournalPost(
   if (value.id) {
     const { error } = await supabase.from("journal_posts").update(row).eq("id", value.id);
     if (error) {
-      console.error("journal update failed", error.code);
-      return { ok: false, error: "The entry could not be saved." };
+      console.error("journal update failed", error.code, error.message);
+      return { ok: false, error: saveFailure(error) };
     }
     refreshJournal(value.slug, previousSlug);
     return { ok: true, id: value.id };
@@ -269,8 +280,8 @@ export async function saveJournalPost(
     .select("id")
     .single();
   if (error || !data) {
-    console.error("journal insert failed", error?.code);
-    return { ok: false, error: "The entry could not be saved." };
+    console.error("journal insert failed", error?.code, error?.message);
+    return { ok: false, error: saveFailure(error) };
   }
   refreshJournal(value.slug);
   return { ok: true, id: data.id as string };
