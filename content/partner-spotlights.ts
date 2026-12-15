@@ -125,7 +125,7 @@ export const partnersPage = {
   eyebrow: "Case studies & partners",
   heading: "How practices and partners work with JAIA.",
   intro:
-    "Case studies from practices putting JAIA to work, plus billing, consulting, and care-management partners who help independent practices add and sustain ancillary services.",
+    "Case studies from practices putting JAIA to work, plus billing and care-management partners who help independent practices add and sustain ancillary services.",
   /** Former Billing & RCM still — see docs/image-credits.md */
   heroImage: {
     src: "/images/billing-rcm-workspace.jpg",

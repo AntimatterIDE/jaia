@@ -4,10 +4,11 @@
  * Named practices (NOVO Wellness Center, Dr. Mukesh Gandhi) were supplied by
  * the client. Do not invent outcome statistics, quotes, or extra services.
  * Novo’s condensed narrative comes from the client-supplied JAIA × Novo
- * Wellness case study (v2); headline capital and collections figures were
- * later updated by the client for the public site. IV Therapy and Laboratory
- * Coordination remain unnamed capability illustrations until a practice is
- * attached. See docs/content-status.md.
+ * Wellness case study (v2). Capital, financing, and debt figures from that
+ * document are withheld. The published figures are the book audit, the
+ * amended-return recovery, CMS collections, and the patient and IV-bag notes.
+ * IV Therapy and Laboratory Coordination remain unnamed capability
+ * illustrations until a practice is attached. See docs/content-status.md.
  */
 
 import { getService, type ServiceRecord } from "@/content/services";
@@ -93,21 +94,16 @@ export const caseStudies: readonly CaseStudyRecord[] = [
       },
       situationHeading: "The situation",
       situation:
-        "When JAIA started, the practice was looking for a partner to strengthen collections and revenue cycle, organize financing, and add programs alongside its neurology and pain work.",
+        "When JAIA started, the practice was looking for a partner to strengthen collections and revenue cycle, and add programs alongside its neurology and pain work.",
       workHeading: "What JAIA did",
       work: [
         "Audited the books and reset accounting so ownership had a complete financial picture.",
         "Addressed outstanding tax items and recovered $23,155 from an amended 2023 return.",
-        "Restructured debt, including a 59% reduction on unused equipment financing.",
-        "Deployed $135K of JAIA capital and secured $150K in capital to support operations.",
         "Rebuilt billing, then launched Advanced Primary Care Management (APCM) and Behavioral Health Integration (BHI), in-practice IV therapy, and HRV assessment.",
       ],
       resultsHeading: "In the engagement window",
       results: [
-        { value: "$135K", label: "JAIA capital deployed" },
-        { value: "$150K", label: "Capital secured" },
         { value: "$500K+", label: "CMS collections resolved" },
-        { value: "59%", label: "Equipment debt reduction" },
       ],
       resultsNote:
         "APCM reached 250 patients across the first two invoices. IV therapy dispensed 122 bags in October 2025.",
@@ -163,7 +159,7 @@ export const caseStudies: readonly CaseStudyRecord[] = [
     slug: "laboratory-coordination",
     name: "Laboratory Coordination",
     intro:
-      "Coordinated access to established third-party reference laboratories, giving practices broad diagnostic coverage at favorable economics. Testing is performed by accredited labs; JAIA handles the partnerships and routing.",
+      "Coordinated access to accredited third-party reference laboratories, giving practices broad diagnostic coverage. Testing is performed by those laboratories. JAIA manages the relationships and how orders are routed. JAIA is not a laboratory and does not perform testing.",
     serviceSlugs: ["laboratory-coordination"],
     image: {
       src: "/images/case-laboratory.jpg",

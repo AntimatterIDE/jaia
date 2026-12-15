@@ -41,8 +41,8 @@ Copy `.env.example` to `.env.local`.
   components adapted for SSR visibility and reduced motion
 - `app/services/[slug]/` — SSG service pages (six routes), mirroring the
   homepage section rhythm
-- `docs/` — project reference (master spec, image credits, content status); not
-  publicly routed
+- `docs/` — project reference (company context, master spec, image credits,
+  content status); not publicly routed
 
 ## Notes
 

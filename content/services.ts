@@ -194,7 +194,7 @@ export const services: readonly ServiceRecord[] = [
       approachBodies: [
         "We start with the patient panel, current chronic care workflows, staffing, and what the practice already does informally between visits.",
         "We shape the program around those realities: how patients are enrolled, how JAIA care coordinators handle the monthly work, and how it is documented.",
-        "We assign and deploy JAIA-employed care coordinators to the practice so the program requires no staff from the practice, then work through the first enrollment cycles.",
+        "JAIA’s care coordinators handle enrollment, consent, care plans, monthly outreach, and documentation. The practice’s practitioners supervise and sign off, and the practice remains the billing provider.",
         "We stay involved as the panel grows, helping the practice refine the workflow and keep the program running consistently.",
       ],
       faqs: [
@@ -206,7 +206,7 @@ export const services: readonly ServiceRecord[] = [
         {
           question: "Does the practice need to hire staff to run this?",
           answer:
-            "That depends on the practice. Part of the design work is deciding which parts of the monthly workflow existing staff can absorb and which need additional support. JAIA helps map that out before anything launches, rather than assuming a staffing model up front.",
+            "No. JAIA’s care coordinators handle enrollment, consent, care plans, monthly outreach, and documentation. The practice’s practitioners supervise the care and sign off on it, and the practice remains the billing provider. JAIA’s coordinators support the practice and do not replace its providers.",
         },
         {
           question: "How does this fit with our EHR?",
@@ -486,7 +486,7 @@ export const services: readonly ServiceRecord[] = [
       acronymNote:
         "RCM stands for revenue cycle management — the full path from coding a visit through to collecting payment. A/R stands for accounts receivable, meaning the payments a practice is owed but has not yet received.",
       intro:
-        "Revenue cycle work spans coding, claim submission, the denials that come back, and the payments still outstanding. JAIA takes on that cycle end to end and builds around the systems and habits the practice already has, rather than requiring the practice to reorganize itself around a billing vendor.",
+        "Revenue cycle work spans coding, claim submission, the denials that come back, and the payments still outstanding. Coding, claim submission, denial management, and reconciliation are done with JAIA’s billing partners. JAIA brings the clinical programs and the operating side, and builds around the systems and habits the practice already has.",
       detail: [
         {
           label: "Coding and claims",
@@ -523,15 +523,15 @@ export const services: readonly ServiceRecord[] = [
       ],
       approachBodies: [
         "We review how billing runs today — the systems, the people, the payer mix, and where claims are currently getting stuck.",
-        "We design the working model: what JAIA takes on, what stays in the practice, and how the two hand off to each other.",
-        "We coordinate the transition, including the existing accounts receivable, so nothing is dropped while responsibility moves.",
-        "We keep working the cycle and reporting back, adjusting as payer behavior and the practice change.",
+        "We shape the working model with JAIA’s billing partners. They handle coding, claim submission, denial management, and reconciliation. JAIA brings the clinical programs and the operating side. The practice keeps what should stay in house, and the handoffs are explicit.",
+        "We coordinate the transition, including the existing accounts receivable, so nothing is dropped while responsibility moves to the billing partners.",
+        "JAIA stays involved on the operating side as the billing partners keep working the cycle and reporting back, adjusting as payer behavior and the practice change.",
       ],
       faqs: [
         {
           question: "Can this work alongside our existing billing staff?",
           answer:
-            "Yes. Part of the design work is deciding what JAIA takes on and what stays with the practice. Some practices hand over the full cycle, others keep front-end work in house and bring JAIA in for denials and accounts receivable.",
+            "Yes. Coding, claim submission, denial management, and reconciliation are handled with JAIA’s billing partners. JAIA brings the clinical programs and the operating side. Part of the design work is deciding what stays with the practice and how the handoff works.",
         },
         {
           question: "What happens to our existing accounts receivable?",
@@ -558,7 +558,7 @@ export const services: readonly ServiceRecord[] = [
     name: "Laboratory Coordination",
     category: "Diagnostic access",
     summary:
-      "Coordinated access to established third-party reference laboratories, giving practices broad diagnostic coverage at favorable economics. Testing is performed by accredited labs; JAIA handles the partnerships and routing.",
+      "Coordinated access to accredited third-party reference laboratories, giving practices broad diagnostic coverage. Testing is performed by those laboratories. JAIA manages the relationships and how orders are routed, and does not perform the testing.",
     capabilityLabels: [
       "Reference-lab access",
       "Partnership coordination",
@@ -566,7 +566,7 @@ export const services: readonly ServiceRecord[] = [
     ],
     icon: FlaskConical,
     metaDescription:
-      "Coordinated access to established third-party reference laboratories, giving practices broad diagnostic coverage at favorable economics.",
+      "Coordinated access to accredited third-party reference laboratories. Testing is performed by those laboratories. JAIA manages the relationships and routing, and is not a laboratory.",
     image: {
       src: "/images/stack-high-tech-lab.jpg",
       alt: "Laboratory staff in protective suits and masks reviewing results at monitors in a high-tech lab",
@@ -575,7 +575,7 @@ export const services: readonly ServiceRecord[] = [
     },
     page: {
       intro:
-        "This service is about access rather than testing. Testing itself is performed by established, accredited third-party reference laboratories. JAIA holds and manages those partnerships and handles the routing, so a practice gets broad diagnostic coverage without negotiating and maintaining each relationship itself.",
+        "This service is about access rather than testing. Testing itself is performed by accredited third-party reference laboratories. JAIA is not a laboratory and does not perform testing. JAIA manages those relationships and how orders are routed, so a practice gets broad diagnostic coverage without negotiating and maintaining each relationship itself.",
       detail: [
         {
           label: "Reference-lab access",
@@ -600,8 +600,8 @@ export const services: readonly ServiceRecord[] = [
           icon: Network,
         },
         {
-          title: "Favorable economics",
-          body: "Coordinated partnerships give practices access on terms that would be harder to reach individually.",
+          title: "A coordinator, not a laboratory",
+          body: "Testing is performed by accredited third-party reference laboratories. JAIA manages the relationships and how orders are routed, and does not perform the testing.",
           icon: LineChart,
         },
         {
@@ -611,7 +611,7 @@ export const services: readonly ServiceRecord[] = [
         },
       ],
       approachBodies: [
-        "We look at what the practice orders today, which lab relationships already exist, and where coverage or economics fall short.",
+        "We look at what the practice orders today, which lab relationships already exist, and where coverage falls short.",
         "We design the routing model and identify which reference laboratory partnerships fit the practice's ordering patterns.",
         "We coordinate the setup, train staff on ordering and routing, and support the first weeks of live orders.",
         "We manage the partnerships on an ongoing basis and adjust routing as the practice's ordering changes.",

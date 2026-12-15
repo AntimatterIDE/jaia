@@ -3,6 +3,11 @@
 Tracks which copy on the site is client-approved and which is still draft or
 placeholder. Everything listed as placeholder must be resolved before launch.
 
+Company background — what JAIA is, who it serves, and the regulatory limits on
+how services are described — lives in `docs/company-context.md` (Garrett,
+December 14, 2026). That note does not direct design or layout. Where public
+copy contradicted it, the sentences below record the correction.
+
 ## Client-supplied — publish verbatim
 
 ### Testimonials / social proof
@@ -91,7 +96,7 @@ titles) is draft, pending client review.
 
 Two studies are named, client-supplied engagements:
 
-- **NOVO Wellness Center** (Aiken, SC) — condensed public story from the client-supplied JAIA × Novo Wellness case study (v2). Services shown: Billing & RCM, Population Health Management, IV Therapy, HRV Assessment. The Ciera Newman quote and the 250-patient / 122-bag notes are from that document; headline capital and CMS collections figures were later updated by the client for the public site. Internal debt tables, loan IDs, card last-4s, payroll amounts, fee splits, pending ERC, and projections were withheld.
+- **NOVO Wellness Center** (Aiken, SC) — condensed public story from the client-supplied JAIA × Novo Wellness case study (v2). Services shown: Billing & RCM, Population Health Management, IV Therapy, HRV Assessment. The Ciera Newman quote, the book audit, the $23,155 amended-return recovery, the $500K+ CMS collections figure, and the 250-patient / 122-bag notes are published. Capital, financing, and debt figures from that document — including JAIA capital deployed, capital secured, and the equipment-debt reduction — are withheld. Internal debt tables, loan IDs, card last-4s, payroll amounts, fee splits, pending ERC, and projections stay withheld. Do not put capital or financing back on the public page.
 - **Dr. Mukesh Gandhi** (Woodruff, SC) — named and photographed, but the public study is marked **Coming soon** until a narrative is approved
 
 IV Therapy and Laboratory Coordination remain unnamed capability illustrations and are also marked **Coming soon** (polaroid teasers + a short holding page). Constraints that still apply to those pages and to Gandhi:
@@ -143,10 +148,14 @@ HIPAA badges, patient counts, or outcome stats unless the client supplies them.
 ## Approved — do not materially expand
 
 Service `summary` and `capabilityLabels` values in `content/services.ts` come
-from the master prompt (section 7) and are authoritative. Supporting copy may
-explain or contextualize them, but must not add claims they do not already
-make. Acronyms (APCM, BHI, RCM, A/R, POL, CLIA) are expanded in plain language
-on first use on each full service page.
+from the master prompt (section 7) and are authoritative, with one exception.
+The Laboratory Coordination summary previously said “favorable economics.”
+That phrase was removed on December 14, 2026, because `docs/company-context.md`
+says lab-referral law restricts any link between where orders go and financial
+benefit. Do not put price, savings, or “favorable economics” back into lab
+copy. Supporting copy may explain or contextualize the summaries, but must not
+add claims they do not already make. Acronyms (APCM, BHI, RCM, A/R, POL, CLIA)
+are expanded in plain language on first use on each full service page.
 
 ## Still needed from the client
 

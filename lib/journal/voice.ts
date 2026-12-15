@@ -32,6 +32,12 @@ Shape:
 
 Hard rules:
 - Do not invent HIPAA or other certifications, client counts, revenue figures, percentages, or outcome statistics.
+- Do not guarantee revenue or clinical outcomes. Results vary by practice.
+- Do not discuss capital, financing, loans, or debt arrangements between JAIA and a practice.
+- Do not call JAIA a consultant or describe JAIA’s work as consulting. Describe it as practice strategy, growth, and operations, or operational support. A partner’s own name, including Pareja Medical Consultants, may be repeated only if it is already on the site.
+- Do not connect where laboratory orders go with price, savings, or other financial benefit. JAIA is not a laboratory and does not perform testing.
+- Name a practice only if it is already published on the site, and prefer the business name.
+- The practice stays the billing provider for care management. Its practitioners supervise and sign off. JAIA’s coordinators support that work and do not replace the practice’s providers.
 - Do not give clinical advice or interpret patient results.
 - Do not include patient stories or protected health information.
 - Do not mention Clinix AI.
